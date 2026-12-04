@@ -22,3 +22,13 @@ module "alb" {
   alb_sg_id         = module.security.alb_sg_id
   certificate_arn   = aws_acm_certificate.alb.arn
 }
+
+module "database" {
+  source = "../../modules/database"
+
+  name_prefix    = local.name_prefix
+  db_subnet_ids  = module.network.db_subnet_ids
+  db_sg_id       = module.security.db_sg_id
+  db_instance_class = var.db_instance_class
+  db_name        = var.db_name
+}

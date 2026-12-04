@@ -52,3 +52,7 @@ variable "asg_desired" {
   default     = 2
 }
 
+variable "db_instance_class" {
+  description = "RDS instance class"
+  type        = string
+}

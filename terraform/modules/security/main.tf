@@ -45,7 +45,7 @@ resource "aws_security_group" "app" {
   }
 }
 
-resource "aws_vpc_security_group_ingress_rule" "app_to_alb" {
+resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
   security_group_id            = aws_security_group.app.id
   description                  = "App port from the load balancer"
   referenced_security_group_id = aws_security_group.alb.id
@@ -72,7 +72,7 @@ resource "aws_security_group" "db" {
   }
 }
 
-resource "aws_vpc_security_group_ingress_rule" "db_to_app" {
+resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   security_group_id            = aws_security_group.db.id
   description                  = "MySQL port from app servers"
   referenced_security_group_id = aws_security_group.app.id

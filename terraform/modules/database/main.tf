@@ -17,8 +17,8 @@ resource "aws_db_instance" "this" {
   storage_type      = "gp3"
   storage_encrypted = true
 
-  db_name  = var.db_name
-  username = "admin"
+  db_name                     = var.db_name
+  username                    = "admin"
   manage_master_user_password = true
 
   # RDS generates the password and keeps it in Secrets Manager,

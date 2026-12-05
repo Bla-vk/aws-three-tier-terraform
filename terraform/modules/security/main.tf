@@ -50,7 +50,7 @@ resource "aws_security_group" "app" {
 resource "aws_vpc_security_group_ingress_rule" "app_to_alb" {
   security_group_id            = aws_security_group.app.id
   description                  = "App port to load balancer"
-  referenced_security_group_id = aws_security_group.app.id
+  referenced_security_group_id = aws_security_group.alb.id
   from_port                    = var.app_port
   to_port                      = var.app_port
   ip_protocol                  = "tcp"

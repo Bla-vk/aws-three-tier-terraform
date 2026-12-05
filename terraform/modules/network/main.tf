@@ -79,7 +79,7 @@ resource "aws_nat_gateway" "this" {
   depends_on = [aws_internet_gateway.this]
 }
 
-# Route tables: one public route table, one app route table per AZ, and one database route table per AZ
+# Route tables: one public route table, one app route table per AZ, and one shared database route table
 
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.this.id

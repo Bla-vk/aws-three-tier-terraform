@@ -2,7 +2,7 @@ module "network" {
   source = "../../modules/network"
 
   name_prefix = local.name_prefix
-  vpc_cidr    = local.vpc_cidr
+  vpc_cidr    = var.vpc_cidr
   azs         = local.azs
 }
 
@@ -26,9 +26,9 @@ module "alb" {
 module "database" {
   source = "../../modules/database"
 
-  name_prefix    = local.name_prefix
-  db_subnet_ids  = module.network.db_subnet_ids
-  db_sg_id       = module.security.db_sg_id
-  db_instance_class = var.db_instance_class
-  db_name        = var.db_name
+  name_prefix       = local.name_prefix
+  db_subnet_ids     = module.network.db_subnet_ids
+  db_sg_id          = module.security.db_sg_id
+  db_instance_class = var.db_instance_type
+  db_name           = var.db_name
 }

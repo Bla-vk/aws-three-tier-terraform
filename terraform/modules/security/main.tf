@@ -30,8 +30,6 @@ resource "aws_vpc_security_group_ingress_rule" "alb_https" {
 resource "aws_vpc_security_group_egress_rule" "alb_all" {
   security_group_id = aws_security_group.alb.id
   description       = "Allow all outbound traffic"
-  from_port         = 0
-  to_port           = 0
   ip_protocol       = "-1"
   cidr_ipv4         = "0.0.0.0/0"
 }
@@ -39,7 +37,7 @@ resource "aws_vpc_security_group_egress_rule" "alb_all" {
 # App servers
 resource "aws_security_group" "app" {
   name        = "${var.name_prefix}-app-sg"
-  description = "App servers: Allow traffic from load balancer and database"
+  description = "App servers: Allow traffic from load balancer"
   vpc_id      = var.vpc_id
 
   tags = {
@@ -49,7 +47,7 @@ resource "aws_security_group" "app" {
 
 resource "aws_vpc_security_group_ingress_rule" "app_to_alb" {
   security_group_id            = aws_security_group.app.id
-  description                  = "App port to load balancer"
+  description                  = "App port from the load balancer"
   referenced_security_group_id = aws_security_group.alb.id
   from_port                    = var.app_port
   to_port                      = var.app_port

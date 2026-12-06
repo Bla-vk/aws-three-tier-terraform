@@ -56,3 +56,4 @@ module "compute" {
   # so the whole network (routes and NAT) must exist before they start.
   depends_on = [module.network]
 }
+

@@ -8,14 +8,14 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-DB_HOST = os.environ("DB_HOST")
-DB_USER = os.environ("DB_USER")
-DB_SECRET_ARN = os.environ("DB_SECRET_ARN")
+DB_HOST = os.environ["DB_HOST"]
+DB_NAME = os.environ["DB_NAME"]
+DB_SECRET_ARN = os.environ["DB_SECRET_ARN"]
 
 _credentials = None
 _table_ready = False
 
-def get_db_credentials():
+def get_credentials():
   """Read the database login from Secrets Manager once, then reuse it."""
   global _credentials
   if _credentials is None:

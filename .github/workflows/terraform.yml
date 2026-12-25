@@ -1,0 +1,65 @@
+name: terraform
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Use the version printed by `terraform version` on your laptop.
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.17.3'
+
+      - name: Check formatting
+        working-directory: terraform
+        run: terraform fmt -check -recursive
+
+      - name: Validate bootstrap
+        working-directory: terraform/bootstrap
+        run: |
+          terraform init -backend=false -lockfile=readonly
+          terraform validate
+
+      - name: Validate dev environment
+        working-directory: terraform/envs/dev
+        run: |
+          terraform init -backend=false -lockfile=readonly
+          terraform validate
+
+  app-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+
+      - name: Check the app for syntax errors and undefined names
+        run: |
+          pip install pyflakes==3.2.0
+          python -m py_compile app/app.py
+          python -m pyflakes app/app.py
+
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan Terraform with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: terraform
+          severity: HIGH,CRITICAL
+          # Report only for now. Change to "1" once the findings are fixed or accepted.
+          exit-code: '0'

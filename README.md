@@ -140,7 +140,7 @@ The VPC resource map shows the three layers and a route table for each NAT gatew
 
 ## Problems I hit
 
-Writing this by hand taught me more than copying it did. These are the real ones.
+These are the real problems I hit while building and testing it.
 
 | Problem                                   | What was wrong                                                                                                                                                                                 | What I learned                                                                                                                              |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
